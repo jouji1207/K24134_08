@@ -69,5 +69,14 @@ def janken_play():
                            cpu=cpu,
                            is_win=is_win)
 
+@app.route('/uranai')
+def uranai():
+    return render_template('uranai_form.html')
+
+
+@app.route('/uranai/play', methods=["POST"])
+def uranai_play():
+    return "占い結果"
+
 if __name__ == '__main__':
     app.run(host="0.0.0.0", port=8888, debug=True)
