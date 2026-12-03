@@ -23,7 +23,20 @@ def janken_play():
 
     hand = request.form.get("hand", None)
 
-    cpu = random.choice(["rock", "scissor", "paper"])
+    is_settai = request.form.get("is_settai")
+
+    if is_settai:
+        if hand is None:
+            hand = "rock"
+
+        if hand == "rock":
+            cpu = "scissor"
+        elif hand == "scissor":
+            cpu = "paper"
+        else:
+            cpu = "rock"
+    else:
+        cpu = random.choice(["rock", "scissor", "paper"])
 
     # じゃんけん処理
     if hand == cpu:
@@ -47,12 +60,14 @@ def janken_play():
         else:
             result_message = "後出しはダメです。"
 
+        is_win = result_message == "{}の勝ち".format(name)
+
     return render_template('janken_play.html',
                            result_message=result_message,
                            name=name,
                            hand=hand,
-                           cpu=cpu)
-
+                           cpu=cpu,
+                           is_win=is_win)
 
 if __name__ == '__main__':
     app.run(host="0.0.0.0", port=8888, debug=True)
