@@ -60,12 +60,14 @@ def janken_play():
         else:
             result_message = "後出しはダメです。"
 
+        is_win = result_message == "{}の勝ち".format(name)
+
     return render_template('janken_play.html',
                            result_message=result_message,
                            name=name,
                            hand=hand,
-                           cpu=cpu)
-
+                           cpu=cpu,
+                           is_win=is_win)
 
 if __name__ == '__main__':
     app.run(host="0.0.0.0", port=8888, debug=True)
